@@ -1,0 +1,115 @@
+from_site,to_site,distance_km,road,kind,to_approach,to_match,from_approach,from_match,note
+2825,4030,0.9703,BURKE_RD,road,9334,side,16628,only,
+4030,2825,0.9703,BURKE_RD,road,16628,only,9334,side,
+4030,4032,0.7755,BURKE_RD,road,6375,road+side,16625,road+side,
+4032,4030,0.7755,BURKE_RD,road,16625,road+side,6375,road+side,
+4032,4034,1.0742,BURKE_RD,road,6376,road+side,16624,road+side,
+4034,4032,1.0742,BURKE_RD,road,16624,road+side,6376,road+side,
+4034,4035,0.7102,BURKE_RD,road,6377,road+side,16623,road+side,
+4035,4034,0.7102,BURKE_RD,road,16623,road+side,6377,road+side,
+4035,3120,0.532,BURKE_RD,road,6379,road+side,16621,road+side,
+3120,4035,0.532,BURKE_RD,road,16621,road+side,6379,road+side,
+3120,4040,1.1214,BURKE_RD,road,6382,road+side,16620,road+side,
+4040,3120,1.1214,BURKE_RD,road,16620,road+side,6382,road+side,
+4040,4043,1.6076,BURKE_RD,road,6384,road+side,16617,road+side,
+4043,4040,1.6076,BURKE_RD,road,16617,road+side,6384,road+side,
+2200,3126,1.2581,UNION_RD/WARRIGAL_RD,road,5899,side,20314,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3126,2200,1.2581,UNION_RD/WARRIGAL_RD,road,20314,road+side,5899,side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3126,3682,1.0811,UNION_RD/WARRIGAL_RD,road,6245,road+side,16485,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3682,3126,1.0811,UNION_RD/WARRIGAL_RD,road,16485,road+side,6245,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3682,2000,1.622,UNION_RD/WARRIGAL_RD,road,6246,road+side,16484,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+2000,3682,1.622,UNION_RD/WARRIGAL_RD,road,16484,road+side,6246,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+2000,3685,0.3326,UNION_RD/WARRIGAL_RD,road,248,road+side,10505,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3685,2000,0.3326,UNION_RD/WARRIGAL_RD,road,10505,road+side,248,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3685,970,1.3955,UNION_RD/WARRIGAL_RD,road,249,road+side,10504,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+970,3685,1.3955,UNION_RD/WARRIGAL_RD,road,10504,road+side,249,road+side,Union Rd continues south as Warrigal Rd at Canterbury Rd (2200-3126)
+3120,3122,0.6332,CANTERBURY_RD,road,5895,road+side,16154,road+side,
+3122,3120,0.6332,CANTERBURY_RD,road,16154,road+side,5895,road+side,
+3122,3127,1.2001,CANTERBURY_RD,road,5896,road+side,16153,road+side,
+3127,3122,1.2001,CANTERBURY_RD,road,16153,road+side,5896,road+side,
+3127,3126,1.8352,CANTERBURY_RD,road,5899,road+side,16152,road+side,
+3126,3127,1.8352,CANTERBURY_RD,road,16152,road+side,5899,road+side,
+3180,4057,0.9862,BALWYN_RD,road,6810,road+side,17052,road+side,
+4057,3180,0.9862,BALWYN_RD,road,17052,road+side,6810,road+side,
+4057,4063,1.0563,BALWYN_RD,road,6811,road+side,17051,road+side,
+4063,4057,1.0563,BALWYN_RD,road,17051,road+side,6811,road+side,
+4063,3127,1.2204,BALWYN_RD,road,6813,road+side,17050,road+side,
+3127,4063,1.2204,BALWYN_RD,road,17050,road+side,6813,road+side,
+4030,4051,0.6916,DONCASTER_RD,road,5949,road+side,16625,side,
+4051,4030,0.6916,DONCASTER_RD,road,16625,side,5949,road+side,
+4051,3180,1.2665,DONCASTER_RD,road,5950,road+side,16200,road+side,
+3180,4051,1.2665,DONCASTER_RD,road,16200,road+side,5950,road+side,
+4051,2827,1.548,BULLEEN_RD,road,10827,road+side,16200,side,
+2827,4051,1.548,BULLEEN_RD,road,16200,side,10827,road+side,
+2825,2827,1.4505,EASTERN_FWY,road,2578,road+side,16628,only,freeway between the Burke Rd and Bulleen Rd interchanges
+2827,2825,1.4505,EASTERN_FWY,road,16628,only,2578,road+side,freeway between the Burke Rd and Bulleen Rd interchanges
+3001,3662,0.7877,HIGH_ST (Kew),road,5482,road+side,15725,road+side,
+3662,3001,0.7877,HIGH_ST (Kew),road,15725,road+side,5482,road+side,
+3662,4335,0.7492,HIGH_ST (Kew),road,5485,road+side,15724,road+side,
+4335,3662,0.7492,HIGH_ST (Kew),road,15724,road+side,5485,road+side,
+4335,4321,1.3573,HIGH_ST (Kew),road,5485,road+side,5485,road+side,
+4321,4335,1.3573,HIGH_ST (Kew),road,5485,road+side,5485,road+side,
+4321,4030,1.2566,HIGH_ST (Kew),road,5486,road+side,15721,road+side,
+4030,4321,1.2566,HIGH_ST (Kew),road,15721,road+side,5486,road+side,
+4321,4032,1.0764,HARP_RD/BELMORE_RD,road,4763,road+side,15002,road+side,Harp Rd becomes Belmore Rd at Burke Rd (4032)
+4032,4321,1.0764,HARP_RD/BELMORE_RD,road,15002,road+side,4763,road+side,Harp Rd becomes Belmore Rd at Burke Rd (4032)
+4032,4057,1.8285,HARP_RD/BELMORE_RD,road,6732,road+side,16974,road+side,Harp Rd becomes Belmore Rd at Burke Rd (4032)
+4057,4032,1.8285,HARP_RD/BELMORE_RD,road,16974,road+side,6732,road+side,Harp Rd becomes Belmore Rd at Burke Rd (4032)
+4034,4063,1.8312,WHITEHORSE_RD/MAROONDAH_HWY,road,6818,road+side,17058,road+side,Whitehorse Rd becomes Maroondah Hwy at Union Rd (2200)
+4063,4034,1.8312,WHITEHORSE_RD/MAROONDAH_HWY,road,17058,road+side,6818,road+side,Whitehorse Rd becomes Maroondah Hwy at Union Rd (2200)
+4063,2200,1.6031,WHITEHORSE_RD/MAROONDAH_HWY,road,6819,road+side,17057,road+side,Whitehorse Rd becomes Maroondah Hwy at Union Rd (2200)
+2200,4063,1.6031,WHITEHORSE_RD/MAROONDAH_HWY,road,17057,road+side,6819,road+side,Whitehorse Rd becomes Maroondah Hwy at Union Rd (2200)
+4821,3001,1.2152,BARKERS_RD,road,6309,road+side,16911,road+side,Victoria St crosses the Yarra (Victoria Bridge) and becomes Barkers Rd (4821-3001)
+3001,4821,1.2152,BARKERS_RD,road,16911,road+side,6309,road+side,Victoria St crosses the Yarra (Victoria Bridge) and becomes Barkers Rd (4821-3001)
+3001,3002,0.3937,BARKERS_RD,road,6310,road+side,16551,road+side,Victoria St crosses the Yarra (Victoria Bridge) and becomes Barkers Rd (4821-3001)
+3002,3001,0.3937,BARKERS_RD,road,16551,road+side,6310,road+side,Victoria St crosses the Yarra (Victoria Bridge) and becomes Barkers Rd (4821-3001)
+3002,4035,2.7913,BARKERS_RD,road,6313,road+side,16550,road+side,Victoria St crosses the Yarra (Victoria Bridge) and becomes Barkers Rd (4821-3001)
+4035,3002,2.7913,BARKERS_RD,road,16550,road+side,6313,road+side,Victoria St crosses the Yarra (Victoria Bridge) and becomes Barkers Rd (4821-3001)
+2820,3662,1.5973,PRINCESS_ST,road,6297,road+side,16542,road+side,
+3662,2820,1.5973,PRINCESS_ST,road,16542,road+side,6297,road+side,
+3662,3002,0.6949,DENMARK_ST/POWER_ST,road,6299,road+side,5482,side,Denmark St continues south of Barkers Rd as Power St
+3002,3662,0.6949,DENMARK_ST/POWER_ST,road,5482,side,6299,road+side,Denmark St continues south of Barkers Rd as Power St
+3002,4263,0.8891,DENMARK_ST/POWER_ST,road,6300,road+side,16538,road+side,Denmark St continues south of Barkers Rd as Power St
+4263,3002,0.8891,DENMARK_ST/POWER_ST,road,16538,road+side,6300,road+side,Denmark St continues south of Barkers Rd as Power St
+3001,4262,0.9887,CHURCH_ST,road,4240,only,14563,road+side,Church St (Hawthorn) runs from Barkers Rd to Burwood Rd/Bridge Rd
+4262,3001,0.9887,CHURCH_ST,road,14563,road+side,4240,only,Church St (Hawthorn) runs from Barkers Rd to Burwood Rd/Bridge Rd
+4262,4263,0.888,BURWOOD_RD/CAMBERWELL_RD,road,4241,road+side,4240,only,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4263,4262,0.888,BURWOOD_RD/CAMBERWELL_RD,road,4240,only,4241,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4263,4264,0.8035,BURWOOD_RD/CAMBERWELL_RD,road,4242,road+side,14482,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4264,4263,0.8035,BURWOOD_RD/CAMBERWELL_RD,road,14482,road+side,4242,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4264,4266,0.8386,BURWOOD_RD/CAMBERWELL_RD,road,4243,road+side,14481,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4266,4264,0.8386,BURWOOD_RD/CAMBERWELL_RD,road,14481,road+side,4243,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4266,4040,1.3499,BURWOOD_RD/CAMBERWELL_RD,road,4261,road+side,14480,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4040,4266,1.3499,BURWOOD_RD/CAMBERWELL_RD,road,14480,road+side,4261,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4040,3812,0.7015,BURWOOD_RD/CAMBERWELL_RD,road,4262,road+side,14501,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+3812,4040,0.7015,BURWOOD_RD/CAMBERWELL_RD,road,14501,road+side,4262,road+side,Burwood Rd meets Camberwell Rd at Camberwell Junction (4040)
+4324,4264,1.664,GLENFERRIE_RD,road,4401,road+side,14646,road+side,
+4264,4324,1.664,GLENFERRIE_RD,road,14646,road+side,4401,road+side,
+4264,4270,0.6863,GLENFERRIE_RD,road,4402,road+side,14643,road+side,
+4270,4264,0.6863,GLENFERRIE_RD,road,14643,road+side,4402,road+side,
+4270,4272,1.2066,RIVERSDALE_RD,road,4276,road+side,14520,road+side,
+4272,4270,1.2066,RIVERSDALE_RD,road,14520,road+side,4276,road+side,
+4272,4040,0.8006,RIVERSDALE_RD,road,4277,road+side,14518,road+side,
+4040,4272,0.8006,RIVERSDALE_RD,road,14518,road+side,4277,road+side,
+4040,3804,0.618,RIVERSDALE_RD,road,4278,road+side,14517,road+side,
+3804,4040,0.618,RIVERSDALE_RD,road,14517,road+side,4278,road+side,
+3804,3682,3.0574,RIVERSDALE_RD,road,4281,road+side,14516,road+side,
+3682,3804,3.0574,RIVERSDALE_RD,road,14516,road+side,4281,road+side,
+3804,3812,0.4484,TRAFALGAR_RD,road,6817,road+side,17055,road+side,
+3812,3804,0.4484,TRAFALGAR_RD,road,17055,road+side,6817,road+side,
+4272,4273,1.6444,TOORONGA_RD,road,4423,road+side,14666,road+side,
+4273,4272,1.6444,TOORONGA_RD,road,14666,road+side,4423,road+side,
+4273,4043,0.7226,TOORAK_RD/BURWOOD_HWY,road,2271,road+side,12527,road+side,Toorak Rd becomes Burwood Hwy at Warrigal Rd (2000)
+4043,4273,0.7226,TOORAK_RD/BURWOOD_HWY,road,12527,road+side,2271,road+side,Toorak Rd becomes Burwood Hwy at Warrigal Rd (2000)
+4043,2000,3.6992,TOORAK_RD/BURWOOD_HWY,road,2276,road+side,12526,road+side,Toorak Rd becomes Burwood Hwy at Warrigal Rd (2000)
+2000,4043,3.6992,TOORAK_RD/BURWOOD_HWY,road,12526,road+side,2276,road+side,Toorak Rd becomes Burwood Hwy at Warrigal Rd (2000)
+4324,4034,2.0013,COTHAM_RD,road,6622,road+side,16859,road+side,
+4034,4324,2.0013,COTHAM_RD,road,16859,road+side,6622,road+side,
+3662,4324,0.826,COTHAM_RD,inferred,6621,road+side,15724,road+side,Cotham Rd starts at Kew Junction (3662); no Cotham Rd detector there
+4324,3662,0.826,COTHAM_RD,inferred,15724,road+side,6621,road+side,Cotham Rd starts at Kew Junction (3662); no Cotham Rd detector there
+2846,970,3.0269,HIGH_ST (Glen Iris)/HIGH STREET_RD,inferred,5887,road+side,16119,road+side,"High St (Glen Iris) becomes High Street Rd at Warrigal Rd; long link, no data sites between"
+970,2846,3.0269,HIGH_ST (Glen Iris)/HIGH STREET_RD,inferred,16119,road+side,5887,road+side,"High St (Glen Iris) becomes High Street Rd at Warrigal Rd; long link, no data sites between"
+2846,4043,1.6389,HIGH_ST/BURKE_RD (Glen Iris),inferred,16615,side,38,road+side,"High St west to Burke Rd, then Burke Rd north to Toorak Rd; detector-less intersection on the way"
+4043,2846,1.6389,HIGH_ST/BURKE_RD (Glen Iris),inferred,38,road+side,16615,side,"High St west to Burke Rd, then Burke Rd north to Toorak Rd; detector-less intersection on the way"
+4812,4262,0.8202,MADDEN_GV/BRIDGE_RD,inferred,4240,only,6302,road+side,4812 (Swan St/Madden Gv) shares no road with any other data site; joined to the nearest site so that it is reachable
+4262,4812,0.8202,MADDEN_GV/BRIDGE_RD,inferred,6302,road+side,4240,only,4812 (Swan St/Madden Gv) shares no road with any other data site; joined to the nearest site so that it is reachable

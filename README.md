@@ -42,3 +42,34 @@ Research example:
     tests/cases/PathFinder-test.txt RESEARCH (perm)
     visit_order 4 5  total_cost 17
     2 -> 1 -> 4 -> 5
+
+## Assignment 2B: TBRGS routing
+
+The route side of the Traffic-Based Route Guidance System lives in `tbrgs/` and reuses the 2A
+engine in `route_finder/`. Settings (speed limit, intersection delay, number of routes, default
+model, lookback, flow mode) are in `config.ini`. The road graph is in `tbrgs/data/`
+(`sites.csv` with `site,lat,lon,name`; `edges.csv` with `from_site,to_site,distance_km,road`
+and an optional `oneway` column; a missing reverse direction is added automatically).
+
+    python -m tbrgs 2000 3002 --time "2006-10-24 08:00" --model baseline --flow 100
+    python -m tbrgs 2000 3002 --time "2006-10-24 08:00" --model lstm
+
+`--model` is `baseline`, `lstm`, `gru` or `third`. `baseline` is a constant stand-in
+(`--flow` cars per 15 minutes) that ignores `--time`. The other three use the trained models
+and are offered only when their files are in place:
+
+| Model | Files needed |
+|---|---|
+| `lstm`, `gru` | `lstm_gru.py` in the repo root and `models/lstm_seed*.pt`, `models/gru_seed*.pt` |
+| `third` | `evaluation/eval_models.py` and `evaluation/outputs/gbt_model.joblib` |
+
+The LSTM and GRU need PyTorch, the third model needs scikit-learn and joblib. Times must be
+inside October 2006 (the models read the real counts before the departure time).
+
+`python -m tbrgs.examples 2000 3002 --model lstm` prints the table of the same trip at
+different times and flow modes that the report uses.
+
+`RouteService.find_routes(origin, destination, timestamp, model)` in `tbrgs/service.py` is the
+call the GUI makes; `ModelLibrary` in `tbrgs/predictors.py` supplies the models.
+
+`python -m unittest discover -s tests` runs the 2A tests and the TBRGS tests together.
