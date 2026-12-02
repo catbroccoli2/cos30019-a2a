@@ -1,0 +1,4 @@
+data.xls
+__pycache__/
+outputs/*.joblib
+outputs/rows_*.csv
