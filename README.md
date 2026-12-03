@@ -32,7 +32,7 @@ Example:
 | Command | What it does |
 |---|---|
 | `python tests/run_all.py` | Runs all six methods on all 20 files in `tests/cases/`. Checks each result against the hand-worked answers in `tests/expected_results.py`, prints PASS or FAIL per row, and writes `results/run_all.csv`. Exits with code 1 if any row fails. Add `--repeat 20` for steadier run times. |
-| `python -m unittest discover -s tests` | Runs all 80 unit tests, including the hand-worked results for every test file. |
+| `python -m unittest discover -s tests` | Runs every unit test (2A and 2B) in one go, including the hand-worked results for every test file. |
 | `python -m research <file> [auto\|perm\|dp\|ucs]` | Research feature: finds the cheapest walk that visits every destination. The optional last argument picks the solver. The default is `auto`. |
 | `python -m research.benchmark [algorithms\|research]` | Regenerates the benchmark CSVs in `results/`, which are the data behind the report. With no argument it runs both. The `algorithms` run takes about 40 seconds. |
 
@@ -42,3 +42,39 @@ Research example:
     tests/cases/PathFinder-test.txt RESEARCH (perm)
     visit_order 4 5  total_cost 17
     2 -> 1 -> 4 -> 5
+
+## Assignment 2B: TBRGS routing
+
+The route side of the Traffic-Based Route Guidance System lives in `tbrgs/` and reuses the 2A
+engine in `route_finder/`. Settings (speed limit, intersection delay, number of routes, default
+model, lookback, flow mode) are in `config.ini`. The road graph is in `tbrgs/data/`
+(`sites.csv` with `site,lat,lon,name`; `edges.csv` with `from_site,to_site,distance_km,road`
+and an optional `oneway` column; a missing reverse direction is added automatically).
+
+    python -m tbrgs 2000 3002 --time "2006-10-24 08:00" --model baseline --flow 100
+    python -m tbrgs 2000 3002 --time "2006-10-24 08:00" --model lstm
+
+`--model` is `baseline`, `lstm`, `gru` or `third`. `baseline` is a constant stand-in
+(`--flow` cars per 15 minutes) that ignores `--time`. The other three use the trained models
+and are offered only when their files are in place:
+
+| Model | Files needed |
+|---|---|
+| `lstm`, `gru` | `lstm_gru.py` in the repo root and `models/lstm_seed*.pt`, `models/gru_seed*.pt` |
+| `third` | `evaluation/eval_models.py` and `evaluation/outputs/gbt_model.joblib` |
+
+The LSTM and GRU need PyTorch, the third model needs scikit-learn and joblib. Times must be
+inside October 2006 (the models read the real counts before the departure time).
+
+`python -m tbrgs.examples 2000 3002 --model lstm` prints the table of the same trip at
+different times and flow modes that the report uses.
+
+`RouteService.find_routes(origin, destination, timestamp, model)` in `tbrgs/service.py` is the
+call the GUI makes; `ModelLibrary` in `tbrgs/predictors.py` supplies the models.
+
+`python -m tbrgs.gui` opens the window: choose origin, destination, date, time and model, press Find routes,
+and click a route to see it on the map. `python tests/run_tbrgs.py` runs the 2B tests and prints PASS, FAIL
+or SKIP for each (saved to `results/tbrgs_tests.csv`). Tests that need PyTorch, `gbt_model.joblib` or a
+screen are skipped where those are missing.
+
+`python -m unittest discover -s tests` runs the 2A tests and the TBRGS tests together.
