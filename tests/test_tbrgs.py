@@ -364,7 +364,9 @@ class CommandLineTests(unittest.TestCase):
         self.assertIn("unknown site 99", result.stderr)
 
     def test_unknown_model_exits_cleanly(self):
-        result = self.run_cli("1", "4", "--model", "gru")
+        # An empty models folder, so installed model files do not change the result.
+        with tempfile.TemporaryDirectory() as empty:
+            result = self.run_cli("1", "4", "--model", "gru", "--models-dir", empty)
         self.assertEqual(result.returncode, 1)
         self.assertIn("not available", result.stderr)
 
