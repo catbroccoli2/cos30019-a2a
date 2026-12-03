@@ -32,7 +32,7 @@ Example:
 | Command | What it does |
 |---|---|
 | `python tests/run_all.py` | Runs all six methods on all 20 files in `tests/cases/`. Checks each result against the hand-worked answers in `tests/expected_results.py`, prints PASS or FAIL per row, and writes `results/run_all.csv`. Exits with code 1 if any row fails. Add `--repeat 20` for steadier run times. |
-| `python -m unittest discover -s tests` | Runs all 80 unit tests, including the hand-worked results for every test file. |
+| `python -m unittest discover -s tests` | Runs every unit test (2A and 2B) in one go, including the hand-worked results for every test file. |
 | `python -m research <file> [auto\|perm\|dp\|ucs]` | Research feature: finds the cheapest walk that visits every destination. The optional last argument picks the solver. The default is `auto`. |
 | `python -m research.benchmark [algorithms\|research]` | Regenerates the benchmark CSVs in `results/`, which are the data behind the report. With no argument it runs both. The `algorithms` run takes about 40 seconds. |
 
@@ -71,5 +71,10 @@ different times and flow modes that the report uses.
 
 `RouteService.find_routes(origin, destination, timestamp, model)` in `tbrgs/service.py` is the
 call the GUI makes; `ModelLibrary` in `tbrgs/predictors.py` supplies the models.
+
+`python -m tbrgs.gui` opens the window: choose origin, destination, date, time and model, press Find routes,
+and click a route to see it on the map. `python tests/run_tbrgs.py` runs the 2B tests and prints PASS, FAIL
+or SKIP for each (saved to `results/tbrgs_tests.csv`). Tests that need PyTorch, `gbt_model.joblib` or a
+screen are skipped where those are missing.
 
 `python -m unittest discover -s tests` runs the 2A tests and the TBRGS tests together.
