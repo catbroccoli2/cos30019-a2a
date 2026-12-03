@@ -24,6 +24,7 @@ from typing import Dict, Iterator, List, Union
 from tbrgs.prediction import ConstantPredictor, FlowPredictor, RnnPredictor
 
 PathLike = Union[str, Path]
+LAST_TRAINING_DAY = 20      # October; later days are validation and test
 
 
 class ModelLoadError(RuntimeError):
@@ -45,6 +46,22 @@ class GbtPredictor:
             raise ValueError(f"the model has no detectors for site {site}")
         stamp = timestamp.strftime("%Y-%m-%d %H:%M")
         return [self.model.predict(site, stamp, approach=a) for a in approaches]
+
+
+def _fill_gaps(counts):
+    """A copy of the tree model's count table with its missing inputs filled in.
+
+    Removed days leave holes, and one hole at any of the 40 sites would stop the
+    whole route search. As the LSTM and GRU already do, use the detector's
+    training-day average for that weekday and time, then the detector's training
+    average, then the average of all training counts.
+    """
+    train = counts[counts.index.day <= LAST_TRAINING_DAY]
+    typical = train.groupby([train.index.dayofweek, train.index.time]).mean()
+    typical = typical.reindex(list(zip(counts.index.dayofweek, counts.index.time)))
+    typical.index = counts.index
+    filled = counts.fillna(typical).fillna(train.mean())
+    return filled.fillna(train.stack().mean())
 
 
 def _import_from(folder: Path, module: str):
@@ -113,7 +130,10 @@ class ModelLibrary(Mapping):
             return ConstantPredictor(self.constant_flow)
         if name == "third":
             module = _import_from(self.evaluation_dir, "eval_models")
-            return GbtPredictor(module.GradientBoostedTrees.load(self._gbt_file))
+            model = module.GradientBoostedTrees.load(self._gbt_file)
+            if hasattr(model.counts, "fillna"):     # a real count table
+                model.counts = _fill_gaps(model.counts)
+            return GbtPredictor(model)
         # lstm_gru.py sits next to the models folder, in the repo root.
         module = _import_from(self.models_dir.resolve().parent, "lstm_gru")
         try:

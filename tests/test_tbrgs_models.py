@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -111,7 +112,9 @@ class ModelLibraryTests(unittest.TestCase):
 
     def test_missing_code_gives_clear_error(self):
         (self.root / "models" / "lstm_seed0.pt").write_bytes(b"")
-        with self.assertRaises(ModelLoadError):
+        # Block the import so an installed lstm_gru.py cannot be picked up instead.
+        with mock.patch.dict(sys.modules, {"lstm_gru": None}), \
+                self.assertRaises(ModelLoadError):
             self.library()["lstm"]
 
     def test_router_uses_a_loaded_model(self):
