@@ -1,0 +1,7 @@
+model,seed,split,device,fit_seconds,predict_seconds,rows,best_epoch,hidden,layers,lr,lags
+LSTM,0,val,cpu,366.55,0.861,103104,21,64,2,0.003,12
+LSTM,1,val,cpu,387.49,0.969,103104,24,64,2,0.003,12
+LSTM,2,val,cpu,389.21,0.888,103104,24,64,2,0.003,12
+GRU,0,val,cpu,387.52,0.965,103104,14,64,2,0.003,12
+GRU,1,val,cpu,514.54,1.2,103104,20,64,2,0.003,12
+GRU,2,val,cpu,537.46,0.992,103104,24,64,2,0.003,12
