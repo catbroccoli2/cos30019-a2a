@@ -39,6 +39,7 @@ def best_routes(origin, destination, cars_per_15_min):
 
 
 class RoadGraphTests(unittest.TestCase):
+    """The real road graph is well formed."""
     def test_size_of_the_graph(self):
         network = real_network()
         self.assertEqual((len(network.sites), len(network.links)), (40, 114))
@@ -69,6 +70,7 @@ class RoadGraphTests(unittest.TestCase):
 
 
 class EndToEndTests(unittest.TestCase):
+    """Whole-route behaviour on the real road graph."""
     def test_routes_use_real_links_and_never_loop(self):
         links = {(link.source, link.target) for link in real_network().links}
         for origin, destination in ((2000, 3002), (970, 2827), (4812, 2200), (2820, 4821)):
@@ -94,6 +96,7 @@ def have(*modules):
 
 
 class TrainedModelTests(unittest.TestCase):
+    """Each trained model finds routes end to end (skipped if its files are missing)."""
     def run_model(self, model):
         return subprocess.run(
             [sys.executable, "-m", "tbrgs", "2000", "3002", "--model", model,

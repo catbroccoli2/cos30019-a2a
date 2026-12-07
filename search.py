@@ -27,6 +27,7 @@ USAGE = ("Usage: python search.py <filename> <method>\n"
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    """Run one search from the command line and return the exit code."""
     args = sys.argv[1:] if argv is None else argv
 
     if len(args) != 2:

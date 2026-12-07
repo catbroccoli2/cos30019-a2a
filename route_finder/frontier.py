@@ -39,6 +39,7 @@ class Frontier(ABC):
 
     @abstractmethod
     def __len__(self) -> int:
+        """Number of nodes waiting in the frontier."""
         ...
 
     def extend(self, children: Iterable[SearchNode]) -> None:
@@ -56,19 +57,24 @@ class StackFrontier(Frontier):
     """
 
     def __init__(self) -> None:
+        """Start with an empty stack."""
         self._items: List[SearchNode] = []
 
     def push(self, node: SearchNode) -> None:
+        """Add one node on top of the stack."""
         self._items.append(node)
 
     def extend(self, children: Iterable[SearchNode]) -> None:
+        """Push the children in reverse so the lowest-numbered child is popped first."""
         for child in reversed(list(children)):
             self._items.append(child)
 
     def pop(self) -> SearchNode:
+        """Remove and return the most recently added node."""
         return self._items.pop()
 
     def __len__(self) -> int:
+        """Number of nodes on the stack."""
         return len(self._items)
 
 
@@ -80,15 +86,19 @@ class QueueFrontier(Frontier):
     """
 
     def __init__(self) -> None:
+        """Start with an empty queue."""
         self._items: Deque[SearchNode] = deque()
 
     def push(self, node: SearchNode) -> None:
+        """Add one node at the back of the queue."""
         self._items.append(node)
 
     def pop(self) -> SearchNode:
+        """Remove and return the oldest node."""
         return self._items.popleft()
 
     def __len__(self) -> int:
+        """Number of nodes in the queue."""
         return len(self._items)
 
 
@@ -102,17 +112,21 @@ class PriorityFrontier(Frontier):
     """
 
     def __init__(self, priority: Callable[[SearchNode], float]) -> None:
+        """Rank nodes with `priority`; the lowest value is expanded first."""
         self._priority = priority
         self._heap: List[Tuple[Tuple[float, int, int], SearchNode]] = []
 
     def push(self, node: SearchNode) -> None:
+        """Add a node, ranked by priority, then node number, then creation order."""
         key = (round(self._priority(node), PRIORITY_DECIMALS), node.state, node.order)
         # `order` is unique per node, so two keys are never equal and the heap
         # never has to compare SearchNode objects.
         heapq.heappush(self._heap, (key, node))
 
     def pop(self) -> SearchNode:
+        """Remove and return the node with the lowest priority key."""
         return heapq.heappop(self._heap)[1]
 
     def __len__(self) -> int:
+        """Number of nodes in the heap."""
         return len(self._heap)

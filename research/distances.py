@@ -43,6 +43,7 @@ class PairwiseDistances:
     """
 
     def __init__(self, problem: Problem) -> None:
+        """Find the shortest paths from the origin and from each destination."""
         destinations = sorted(set(problem.destinations) - {problem.origin})
         self.points: List[int] = [problem.origin] + destinations
         self._distance: Dict[int, Dict[int, Cost]] = {}

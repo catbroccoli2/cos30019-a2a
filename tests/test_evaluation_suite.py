@@ -15,6 +15,7 @@ LIBRARIES = ("numpy", "pandas", "sklearn", "joblib")
 
 
 class ModelEvaluationSuite(unittest.TestCase):
+    """Runs the evaluation tests in a separate process."""
     @unittest.skipUnless((EVALUATION / "test_evaluation.py").exists()
                          and all(importlib.util.find_spec(name) for name in LIBRARIES),
                          "Faisal's evaluation folder or its libraries are not installed")

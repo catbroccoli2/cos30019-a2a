@@ -26,6 +26,7 @@ class GradientBoostedTrees:
     name = "Gradient-boosted trees"
 
     def __init__(self, params=None, seed=0):
+        """Set the model settings and the random seed; `fit` trains the models."""
         self.params = dict(params or BEST_PARAMS)
         self.seed = seed
         self.models = {}
@@ -97,6 +98,7 @@ class GradientBoostedTrees:
         return float(self.predict_rows(rows, horizon).sum())
 
     def save(self, path):
+        """Write the trained model to `path` with joblib."""
         joblib.dump(self, path)
 
     @staticmethod

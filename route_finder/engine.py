@@ -35,6 +35,7 @@ class SearchResult:
 
     @property
     def found(self) -> bool:
+        """True when the search reached a goal."""
         return self.goal is not None
 
     @classmethod
@@ -45,6 +46,7 @@ class SearchResult:
 
     @classmethod
     def no_solution(cls, nodes_created: int) -> "SearchResult":
+        """Build the result for a search that found no goal."""
         return cls(goal=None, nodes_created=nodes_created)
 
 
@@ -56,11 +58,13 @@ class SearchSpace:
     """
 
     def __init__(self, problem: Problem) -> None:
+        """Start a search space for `problem` with no nodes created yet."""
         self.problem = problem
         self.nodes_created = 0
 
     def _new_node(self, state: int, parent: Optional[SearchNode], step_cost: Cost) -> SearchNode:
         # `order` is the number of nodes created before this one.
+        """Create one tree node, numbered by creation order, with the step cost added to its parent's path cost."""
         node = SearchNode(
             state=state,
             parent=parent,

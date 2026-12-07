@@ -96,6 +96,7 @@ class ModelLibrary(Mapping):
 
     @property
     def _gbt_file(self) -> Path:
+        """Path of the saved tree model."""
         return self.evaluation_dir / "outputs" / "gbt_model.joblib"
 
     def _names(self) -> List[str]:
@@ -107,9 +108,11 @@ class ModelLibrary(Mapping):
         return names
 
     def __iter__(self) -> Iterator[str]:
+        """Iterate over the model names whose files are present."""
         return iter(self._names())
 
     def __len__(self) -> int:
+        """Number of models available."""
         return len(self._names())
 
     def __contains__(self, name: object) -> bool:
@@ -124,13 +127,31 @@ class ModelLibrary(Mapping):
             self._loaded[name] = self._load(name)
         return self._loaded[name]
 
+    def _load_trees(self, module):
+        """The saved tree model; if this machine's pandas or scikit-learn cannot read the
+        file (it was saved with other versions), train the same model again from the data."""
+        try:
+            return module.GradientBoostedTrees.load(self._gbt_file)
+        except Exception:
+            from tbrgs.data import scats       # imported here: only needed for this fallback
+            data = Path(scats.RAW_XLS)
+            if not data.exists():
+                raise ModelLoadError(
+                    f"cannot read {self._gbt_file} with the installed library versions, and "
+                    "the VicRoads data file needed to train it again was not found "
+                    "(see the README for where to put data.xls)") from None
+            print("Note: the saved tree model was made with other library versions; "
+                  "training it again from the data (about 20 s).", file=sys.stderr)
+            counts = _import_from(self.evaluation_dir, "eval_data").load_counts(data)
+            return module.GradientBoostedTrees().fit(counts)
+
     def _load(self, name: str) -> FlowPredictor:
         """Build one predictor from its files."""
         if name == "baseline":
             return ConstantPredictor(self.constant_flow)
         if name == "third":
             module = _import_from(self.evaluation_dir, "eval_models")
-            model = module.GradientBoostedTrees.load(self._gbt_file)
+            model = self._load_trees(module)
             if hasattr(model.counts, "fillna"):     # a real count table
                 model.counts = _fill_gaps(model.counts)
             return GbtPredictor(model)

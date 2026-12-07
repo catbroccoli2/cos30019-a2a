@@ -5,7 +5,7 @@ for the Route Finding problem. Written from scratch with the standard library on
 
 ## Run it
 
-Requires Python 3.8 or newer. There are no third-party dependencies. All commands are run from the repository root, the folder that contains `search.py`.
+Assignment 2A (the search methods) needs Python 3.8 or newer and only the standard library. Assignment 2B (TBRGS) needs the packages in `requirements.txt` (see "Set up Assignment 2B" below). All commands are run from the repository root, the folder that contains `search.py`. On Windows, use `py` in place of `python` if `python` is not found.
 
 ### Run a search
 
@@ -44,6 +44,27 @@ Research example:
     2 -> 1 -> 4 -> 5
 
 ## Assignment 2B: TBRGS routing
+
+### Set up Assignment 2B
+
+1. Install the libraries (a virtual environment is optional):
+
+       pip install -r requirements.txt
+
+   This installs numpy, pandas, xlrd, scikit-learn, joblib, matplotlib, networkx and PyTorch.
+2. The VicRoads file `Scats_Data_October_2006.xls` is not stored in the repository. Save a copy as `data.xls` in the
+   repository root (or in `evaluation/` or `tbrgs/data/raw/`), or set the `TBRGS_DATA` environment variable to its path.
+   Tests that need it fail with a message that says where to put it.
+3. The LSTM and GRU model files are in `models/`. The tree model file `evaluation/outputs/gbt_model.joblib` is not
+   committed. Make it once with:
+
+       python evaluation/evaluate.py --data data.xls --out build_tmp
+
+   then copy `build_tmp/gbt_model.joblib` to `evaluation/outputs/` and delete `build_tmp`. Do not leave out `--out`:
+   the default folder holds the committed validation tables and would be overwritten.
+4. Check the setup with `python tests/run_tbrgs.py` (prints PASS, FAIL or SKIP for each test).
+
+### Run it
 
 The route side of the Traffic-Based Route Guidance System lives in `tbrgs/` and reuses the 2A
 engine in `route_finder/`. Settings (speed limit, intersection delay, number of routes, default

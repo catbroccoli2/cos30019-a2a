@@ -40,6 +40,7 @@ RULE2_EDGES = [(1, 2, 2), (1, 3, 1), (2, 4, 1), (3, 4, 2), (4, 5, 1)]
 
 
 class HeuristicTests(unittest.TestCase):
+    """Heuristic functions for GBFS, A* and CUS2."""
     def setUp(self):
         self.problem = parse_problem_file(SAMPLE)
 
@@ -95,6 +96,7 @@ class SampleFileTests(unittest.TestCase):
 
 
 class TieBreakTests(unittest.TestCase):
+    """Tie-breaking rules 1 and 2 for the informed methods."""
     def test_rule1_equal_priority_lower_node_first(self):
         # 2 and 3 are mirror images: same h, same g. Node 2 must win.
         nodes = {1: (0, 0), 2: (1, 1), 3: (1, -1), 4: (2, 0)}
@@ -116,6 +118,7 @@ class TieBreakTests(unittest.TestCase):
 
 
 class BehaviourTests(unittest.TestCase):
+    """Behaviour of GBFS, A* and CUS2 on small graphs."""
     def test_gbfs_greedy_vs_astar_optimal(self):
         # Node 2 is right next to the goal but its edge to it is expensive.
         nodes = {1: (0, 0), 2: (4, 0), 3: (2, 3), 4: (5, 0)}

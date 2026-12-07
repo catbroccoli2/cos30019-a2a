@@ -51,15 +51,22 @@ def metrics(actual, predicted):
     }
 
 
-def own_predictions(counts, rows_by_horizon):
-    """Predictions and timings for the baselines and the boosted trees."""
+def own_predictions(counts, rows_by_horizon, seeds=(0, 1, 2)):
+    """Predictions and timings for the baselines and the boosted trees.
+
+    The trees are trained once per seed (like the LSTM and GRU), so their scores come
+    with a spread over seeds. The model returned for saving is the one with the first seed.
+    """
     start = time.perf_counter()
     weekday_average(counts)
     average_seconds = time.perf_counter() - start
 
-    start = time.perf_counter()
-    trees = GradientBoostedTrees().fit(counts)
-    fit_seconds = time.perf_counter() - start
+    forests, fit_times = [], []
+    for seed in seeds:
+        start = time.perf_counter()
+        forests.append(GradientBoostedTrees(seed=seed).fit(counts))
+        fit_times.append(time.perf_counter() - start)
+    fit_seconds = float(np.mean(fit_times))     # average over the seeds
 
     frames, timings = [], []
     for horizon, rows in rows_by_horizon.items():
@@ -68,15 +75,18 @@ def own_predictions(counts, rows_by_horizon):
             timings.append({"model": name, "horizon": horizon,
                             "fit_seconds": average_seconds
                             if name == "Weekday average" else 0.0})
-        start = time.perf_counter()
-        predicted = trees.predict_rows(rows, horizon)
-        timings.append({"model": trees.name, "horizon": horizon,
+        predict_times = []
+        for seed, trees in zip(seeds, forests):
+            start = time.perf_counter()
+            predicted = trees.predict_rows(rows, horizon)
+            predict_times.append(time.perf_counter() - start)
+            frames.append(rows.assign(model=trees.name, seed=seed, prediction=predicted))
+        timings.append({"model": forests[0].name, "horizon": horizon,
                         "fit_seconds": fit_seconds / len(HORIZONS),
-                        "predict_seconds": time.perf_counter() - start})
-        frames.append(rows.assign(model=trees.name, seed=0, prediction=predicted))
+                        "predict_seconds": float(np.mean(predict_times))})
     columns = ROW_KEY + ["model", "seed", "actual", "prediction"]
     return (pd.concat([f[columns] for f in frames], ignore_index=True),
-            pd.DataFrame(timings), trees)
+            pd.DataFrame(timings), forests[0])
 
 
 def read_extra(path, truth):
@@ -123,12 +133,14 @@ def score(predictions, group=()):
 
 
 def _style(axis):
+    """Apply the shared chart style (no top or right border, light grid)."""
     axis.spines[["top", "right"]].set_visible(False)
     axis.grid(color="#e5e5e5", linewidth=0.8)
     axis.set_axisbelow(True)
 
 
 def chart_overall(results, path):
+    """Draw the overall error of every model, one panel per horizon, and save it to `path`."""
     figure, axes = plt.subplots(1, len(HORIZONS), figsize=(11, 3.8), sharex=True, sharey=True)
     order = results[results["horizon"] == 1].sort_values("MAE", ascending=False)["model"]
     for axis, (horizon, label) in zip(axes, HORIZONS.items()):
@@ -149,6 +161,7 @@ def chart_overall(results, path):
 
 
 def chart_by_hour(by_hour, path):
+    """Draw the error by hour of the day for every model and save it to `path`."""
     figure, axes = plt.subplots(len(HORIZONS), 1, figsize=(10, 7), sharex=True)
     for axis, (horizon, label) in zip(axes, HORIZONS.items()):
         part = by_hour[by_hour["horizon"] == horizon]
@@ -193,6 +206,7 @@ def chart_by_site(by_site, results, path):
 
 
 def main():
+    """Run the evaluation from the command line (see the module docstring)."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", required=True, help="the VicRoads .xls file")
     parser.add_argument("--split", choices=["val", "test"], default="val")
@@ -200,6 +214,8 @@ def main():
                         help="CSV files with other models' predictions")
     parser.add_argument("--rows-only", action="store_true",
                         help="only write the rows to predict; show no scores")
+    parser.add_argument("--seeds", type=int, default=3,
+                        help="number of random seeds for the boosted trees (default 3)")
     parser.add_argument("--out", default="outputs", help="results folder")
     args = parser.parse_args()
     out = Path(args.out)
@@ -215,7 +231,7 @@ def main():
         print(f"Saved {len(truth)} rows to {out / f'rows_{args.split}.csv'}")
         return
 
-    predictions, timings, trees = own_predictions(counts, rows)
+    predictions, timings, trees = own_predictions(counts, rows, range(args.seeds))
     trees.save(out / "gbt_model.joblib")
     for path in args.extra:
         predictions = pd.concat([predictions, read_extra(path, truth)],

@@ -10,8 +10,9 @@ Run these inside this folder, with the VicRoads traffic file renamed to `data.xl
 | Test rows for LSTM and GRU (no scores shown) | `py evaluate.py --data data.xls --split test --rows-only` |
 | Final run, after all tuning | `py evaluate.py --data data.xls --split test --extra lstm_gru_test.csv` |
 | Repeat the settings search (a few minutes) | `py tune.py --data data.xls` |
+| Boosted trees with another number of seeds (default 3) | add `--seeds 5` to any `evaluate.py` run |
 
-Results go to the `outputs` folder.
+Results go to the `outputs` folder. The boosted trees are trained with seeds 0, 1 and 2 (like the LSTM and GRU), so their scores are the mean over three runs with the spread in the `_std` columns; seed 0 is the model saved in `outputs/gbt_model.joblib`.
 
 ## Rules used
 - Split by target day: train 1-20, validation 21-24, test 25-31 October.

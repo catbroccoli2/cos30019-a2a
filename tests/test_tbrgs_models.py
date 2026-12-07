@@ -51,6 +51,7 @@ class GradientBoostedTrees:
 
 
 class ModelLibraryTests(unittest.TestCase):
+    """Model loading and the model library."""
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -141,6 +142,7 @@ class ModelLibraryTests(unittest.TestCase):
 
 
 class HelpTextTests(unittest.TestCase):
+    """The --help text."""
     def test_help_text_renders(self):
         # A bare % in a help string breaks --help (and, on Python 3.14, startup).
         from tbrgs import __main__ as cli, examples
@@ -155,6 +157,7 @@ class HelpTextTests(unittest.TestCase):
 
 
 class ExampleTableTests(unittest.TestCase):
+    """The example table of one trip at different times."""
     def test_rows_and_table(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -175,6 +178,7 @@ REAL_DATA = ROOT / "tbrgs" / "data"
 
 @unittest.skipUnless((REAL_DATA / "edges.csv").exists(), "Mahesh's road graph is not in the repo yet")
 class RealRoadGraphTests(unittest.TestCase):
+    """The brief's example trip (2000 to 3002) on the real graph."""
     def test_brief_example_2000_to_3002(self):
         network = load_network(REAL_DATA / "sites.csv", REAL_DATA / "edges.csv")
         service = RouteService(network, {"baseline": ConstantPredictor(10)}, Config())

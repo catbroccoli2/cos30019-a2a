@@ -21,6 +21,7 @@ GRID = {
 
 
 def main():
+    """Run the tuning from the command line (see the module docstring)."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", required=True, help="the VicRoads .xls file")
     parser.add_argument("--out", default="outputs", help="results folder")
