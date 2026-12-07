@@ -1,7 +1,10 @@
-# COS30019 Assignment 2A - Tree-Based Route Finding
+# COS30019 Assignments 2A and 2B: Route Finding and Traffic-Based Route Guidance (TBRGS)
 
-Python implementation of six tree-based search methods (DFS, BFS, GBFS, A*, CUS1, CUS2)
-for the Route Finding problem. Written from scratch with the standard library only.
+Assignment 2A is a Python implementation of six tree-based search methods (DFS, BFS, GBFS, A*,
+CUS1, CUS2) for the Route Finding problem, written from scratch with the standard library only.
+Assignment 2B (TBRGS) predicts traffic with an LSTM, a GRU and gradient-boosted trees, turns the
+predicted flow into travel times, and returns the five fastest routes using the 2A search engine
+(see "Assignment 2B: TBRGS routing" below).
 
 ## Run it
 
@@ -56,7 +59,9 @@ Research example:
    repository root (or in `evaluation/` or `tbrgs/data/raw/`), or set the `TBRGS_DATA` environment variable to its path.
    Tests that need it fail with a message that says where to put it.
 3. The LSTM and GRU model files are in `models/`. The tree model file `evaluation/outputs/gbt_model.joblib` is not
-   committed. Make it once with:
+   stored in git (it is large and depends on the pandas and scikit-learn versions); the submitted zip includes a copy.
+   If the file is missing, or your library versions cannot read it, TBRGS trains the same model again from `data.xls`
+   the first time `--model third` is used (about 20 seconds), so no extra step is needed. To make the file by hand:
 
        python evaluation/evaluate.py --data data.xls --out build_tmp
 
@@ -81,7 +86,7 @@ and are offered only when their files are in place:
 
 | Model | Files needed |
 |---|---|
-| `lstm`, `gru` | `lstm_gru.py` in the repo root and `models/lstm_seed*.pt`, `models/gru_seed*.pt` |
+| `lstm`, `gru` | `lstm_gru.py` in the repo root and `models/lstm_seed*.pt`, `models/gru_seed*.pt`. The file stays in the root because the saved models refer to it by the module name `lstm_gru`. |
 | `third` | `evaluation/eval_models.py` and `evaluation/outputs/gbt_model.joblib` |
 
 The LSTM and GRU need PyTorch, the third model needs scikit-learn and joblib. Times must be
