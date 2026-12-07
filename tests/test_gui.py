@@ -30,6 +30,7 @@ def planner_without_models(test):
 
 
 class InputTests(unittest.TestCase):
+    """Input checks for the window's form."""
     def test_first_and_last_departure_are_accepted(self):
         self.assertEqual(parse_departure("2006-10-01", "03:00"), datetime(2006, 10, 1, 3, 0))
         self.assertEqual(parse_departure("2006-10-31", "22:45"), datetime(2006, 10, 31, 22, 45))
@@ -57,6 +58,7 @@ class InputTests(unittest.TestCase):
 
 
 class PlannerTests(unittest.TestCase):
+    """The planner logic behind the window."""
     def test_lists_all_forty_sites(self):
         labels = planner_without_models(self).site_labels()
         self.assertEqual(len(labels), 40)
@@ -92,6 +94,7 @@ class PlannerTests(unittest.TestCase):
 
 
 class WindowTests(unittest.TestCase):
+    """The window itself (needs a screen)."""
     def open_window(self):
         try:
             import tkinter as tk

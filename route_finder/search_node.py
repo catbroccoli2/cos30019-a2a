@@ -24,6 +24,7 @@ class SearchNode:
 
     def __init__(self, state: int, parent: Optional["SearchNode"],
                  path_cost: Cost, depth: int, order: int) -> None:
+        """Store the state, parent, path cost, depth and creation order of one tree node."""
         self.state = state
         self.parent = parent
         self.path_cost = path_cost
@@ -54,4 +55,5 @@ class SearchNode:
         return False
 
     def __repr__(self) -> str:
+        """Short text form for debugging."""
         return f"SearchNode(state={self.state}, g={self.path_cost}, order={self.order})"

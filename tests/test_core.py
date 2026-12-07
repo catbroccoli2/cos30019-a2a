@@ -36,6 +36,7 @@ def make_problem(edges, origin, destinations, node_count=None):
 
 
 class ParserTests(unittest.TestCase):
+    """The problem-file parser accepts valid files and rejects bad ones."""
     def test_sample_file(self):
         problem = parse_problem_file(SAMPLE)
         self.assertEqual(len(problem.graph), 6)
@@ -103,6 +104,7 @@ class ParserTests(unittest.TestCase):
 
 
 class FrontierTests(unittest.TestCase):
+    """Stack, queue and priority frontiers and their tie-breaking rules."""
     @staticmethod
     def node(state, order, g=0):
         return SearchNode(state, None, g, 0, order)
@@ -143,6 +145,7 @@ class FrontierTests(unittest.TestCase):
 
 
 class SearchTests(unittest.TestCase):
+    """BFS and DFS on small graphs."""
     def setUp(self):
         self.sample = parse_problem_file(SAMPLE)
 
@@ -199,6 +202,7 @@ class SearchTests(unittest.TestCase):
 
 
 class OutputAndCliTests(unittest.TestCase):
+    """The command-line output format and error handling."""
     def run_cli(self, *args):
         return subprocess.run([sys.executable, str(ROOT / "search.py"), *args],
                               capture_output=True, text=True, cwd=str(ROOT))

@@ -26,6 +26,7 @@ class Graph:
     """A directed graph with non-negative edge costs."""
 
     def __init__(self) -> None:
+        """Start with no nodes and no edges."""
         self._nodes: Dict[int, Node] = {}
         # _edges[a][b] = cost of travelling a -> b
         self._edges: Dict[int, Dict[int, Cost]] = {}
@@ -63,6 +64,7 @@ class Graph:
     # Queries
     # ------------------------------------------------------------------
     def has_node(self, node_id: int) -> bool:
+        """True if `node_id` is in the graph."""
         return node_id in self._nodes
 
     def node_ids(self) -> List[int]:
@@ -91,4 +93,5 @@ class Graph:
         return self._edges[source][target]
 
     def __len__(self) -> int:
+        """Number of nodes."""
         return len(self._nodes)

@@ -26,6 +26,7 @@ def fake_counts():
 
 
 class MetricTests(unittest.TestCase):
+    """Metric functions give the hand-worked values."""
     def test_known_values(self):
         result = metrics([10, 20], [12, 17])
         self.assertAlmostEqual(result["MAE"], 2.5)
@@ -43,6 +44,7 @@ class MetricTests(unittest.TestCase):
 
 
 class SplitAndLeakageTests(unittest.TestCase):
+    """The data splits, training targets and model inputs hold nothing from later days."""
     def setUp(self):
         self.counts = fake_counts()
 
@@ -92,6 +94,7 @@ class SplitAndLeakageTests(unittest.TestCase):
 
 
 class ModelInterfaceTests(unittest.TestCase):
+    """The model interface lists the approaches (detectors) of a site."""
     def test_lists_the_approaches_of_a_site(self):
         model = GradientBoostedTrees()
         model.counts = fake_counts()    # no training needed for this
@@ -102,6 +105,7 @@ class ModelInterfaceTests(unittest.TestCase):
 
 
 class OtherPredictionsTests(unittest.TestCase):
+    """Prediction files from other models are checked for missing rows."""
     def setUp(self):
         self.truth = scoring_rows(fake_counts(), 1, "val").assign(horizon=1)
         self.truth = self.truth[ROW_KEY + ["actual"]].head(5)

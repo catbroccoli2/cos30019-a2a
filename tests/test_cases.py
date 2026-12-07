@@ -20,6 +20,7 @@ MINIMUM_CASES = 15  # the marking scheme requires at least this many
 
 
 class HandWorkedResultTests(unittest.TestCase):
+    """Every method matches the hand-worked answer on every test case."""
     def test_every_method_on_every_case(self):
         for case in CASES:
             problem = parse_problem_file(CASES_DIR / case.file)
@@ -33,6 +34,7 @@ class HandWorkedResultTests(unittest.TestCase):
 
 
 class CaseSetTests(unittest.TestCase):
+    """The set of test case files is complete and consistent."""
     def test_enough_cases(self):
         self.assertGreaterEqual(len(CASES), MINIMUM_CASES)
 

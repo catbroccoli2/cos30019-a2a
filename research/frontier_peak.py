@@ -39,6 +39,7 @@ class _Meter:
     """Largest frontier length and number of nodes seen during one search."""
 
     def __init__(self) -> None:
+        """Start with no frontier peak and no nodes counted."""
         self.peak = 0
         self.nodes = 0
 
@@ -55,6 +56,7 @@ def _instrumented(meter: _Meter) -> Iterator[None]:
             saved.append((cls, name, cls.__dict__.get(name)))
 
             def wrapper(self, *args, _original=original, **kwargs):
+                """Call the original frontier method, then record the largest frontier size seen so far."""
                 result = _original(self, *args, **kwargs)
                 meter.peak = max(meter.peak, len(self))
                 return result
@@ -63,6 +65,7 @@ def _instrumented(meter: _Meter) -> Iterator[None]:
     original_new_node = SearchSpace._new_node
 
     def counting_new_node(self, *args, **kwargs):
+        """Count the node, stop the search if it passes `NODE_CAP`, then create it as normal."""
         meter.nodes += 1
         if meter.nodes > NODE_CAP:
             raise NodeCapExceeded

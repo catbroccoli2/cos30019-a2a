@@ -11,6 +11,7 @@ class Problem:
     """Everything a search method needs to know about one problem file."""
 
     def __init__(self, graph: Graph, origin: int, destinations: Iterable[int]) -> None:
+        """Store the graph, the origin and the destinations (kept in file order)."""
         self.graph = graph
         self.origin = origin
         # Keep the file's order for display; use a set for fast goal tests.

@@ -43,6 +43,7 @@ class RouteApp(ttk.Frame):
         config = self.planner.config
 
         def label_for(site: int) -> str:
+            """Return the drop-down label for `site` (the first label if it is not found)."""
             return next((text for text in labels if parse_site(text) == site), labels[0])
 
         self.origin = tk.StringVar(value=label_for(DEFAULT_ORIGIN))
@@ -152,6 +153,7 @@ class RouteApp(ttk.Frame):
                     (height - 2 * MAP_MARGIN) / (max(ys) - min(ys)))
 
         def screen(site: int):
+            """Convert a site's map coordinates to canvas pixels."""
             x, y = points[site]
             return (MAP_MARGIN + (x - min(xs)) * scale,
                     height - MAP_MARGIN - (y - min(ys)) * scale)

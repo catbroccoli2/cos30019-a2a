@@ -35,22 +35,27 @@ class Recorder(unittest.TextTestResult):
         self.record: List[Tuple[str, str]] = []
 
     def addSuccess(self, test) -> None:
+        """Record a passing test."""
         super().addSuccess(test)
         self.record.append((test.id(), "PASS"))
 
     def addFailure(self, test, err) -> None:
+        """Record a failed test."""
         super().addFailure(test, err)
         self.record.append((test.id(), "FAIL"))
 
     def addError(self, test, err) -> None:
+        """Record a test error as a failure."""
         super().addError(test, err)
         self.record.append((test.id(), "FAIL"))
 
     def addSkip(self, test, reason) -> None:
+        """Record a skipped test."""
         super().addSkip(test, reason)
         self.record.append((test.id(), "SKIP"))
 
     def addSubTest(self, test, subtest, err) -> None:
+        """Record a failed sub-test."""
         super().addSubTest(test, subtest, err)
         if err is not None:
             self.record.append((subtest.id(), "FAIL"))

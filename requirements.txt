@@ -1,0 +1,10 @@
+# Assignment 2A (python search.py ...) needs only the Python standard library.
+# Assignment 2B (TBRGS) needs the packages below:  pip install -r requirements.txt
+numpy
+pandas
+xlrd>=2.0        # reads the VicRoads .xls file
+scikit-learn     # third model (gradient-boosted trees) and its metrics
+joblib           # saves and loads the third model
+matplotlib       # charts in the evaluation and research code
+networkx         # road-graph build and research code
+torch            # LSTM and GRU (the CPU version is enough)

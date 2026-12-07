@@ -48,6 +48,7 @@ def problem_from_edges(edges, origin, destination, positions=None):
 
 
 class TravelTimeTests(unittest.TestCase):
+    """Speed and link travel-time formulas."""
     def test_speed_is_limit_up_to_threshold(self):
         # 60 km/h sits on the parabola at 1.46484375 * -3600 + 93.75 * 60 = 351.5625
         self.assertAlmostEqual(flow_at_speed(60), 351.5625)
@@ -90,6 +91,7 @@ class TravelTimeTests(unittest.TestCase):
 
 
 class ConfigTests(unittest.TestCase):
+    """Reading and checking config.ini."""
     def write(self, text):
         handle = tempfile.NamedTemporaryFile("w", suffix=".ini", delete=False)
         handle.write(text)
@@ -121,6 +123,7 @@ class ConfigTests(unittest.TestCase):
 class TopKTests(unittest.TestCase):
     # Simple paths 1 -> 4 and their costs, worked by hand:
     #   1-2-4 = 2, 1-2-3-4 = 3, 1-3-4 = 3, 1-3-2-4 = 4, 1-4 = 5
+    """Top-k route search."""
     EDGES = [(1, 2, 1), (2, 4, 1), (1, 3, 2), (3, 4, 1), (1, 4, 5), (2, 3, 1), (3, 2, 1)]
 
     def routes(self, k):
@@ -213,6 +216,7 @@ EDGES_CSV = ("from_site,to_site,distance_km,road\n"
 
 
 class NetworkAndServiceTests(unittest.TestCase):
+    """Road network loading and the routing service."""
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -321,6 +325,7 @@ class FakeModel:
 
 
 class RnnPredictorTests(unittest.TestCase):
+    """The LSTM and GRU predictor wrapper."""
     def test_one_value_per_approach_in_order(self):
         model = FakeModel(0)
         self.assertEqual(RnnPredictor([model]).predict_approaches(1, NOON), [11, 12])
@@ -339,6 +344,7 @@ class RnnPredictorTests(unittest.TestCase):
 
 
 class CommandLineTests(unittest.TestCase):
+    """The command line."""
     def run_cli(self, *extra):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
