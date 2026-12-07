@@ -50,6 +50,8 @@ Research example:
 
 ### Set up Assignment 2B
 
+On Windows, double-click `setup.bat` to do steps 1, 3 and 4 below in one go (it installs the libraries, runs the tests and opens the window). The data file in step 2 is already in `evaluation/` in the submitted zip.
+
 1. Install the libraries (a virtual environment is optional):
 
        pip install -r requirements.txt
